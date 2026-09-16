@@ -1,0 +1,3766 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "edition": "2026.1",
+    "generated_at": "2026-09-15T10:45:13.208Z",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_required": true,
+    "attribution": "Real Dental Costs — https://realdentalcosts.com",
+    "doi": "https://doi.org/10.5281/zenodo.20531728",
+    "methodology": "https://realdentalcosts.com/en/methodology/",
+    "docs": "https://realdentalcosts.com/en/api/",
+    "disclaimer": "Independent pricing and market research. NOT medical, dental or insurance advice.",
+    "source": "HHS/CMS Medicaid Provider Spending by HCPCS (T-MSIS), version 2026-02-09 (federal government work; attribution by courtesy)",
+    "source_url": "https://opendata.hhs.gov/datasets/medicaid-provider-spending/",
+    "dataset_doi": "https://doi.org/10.7910/DVN/7F2BZI",
+    "dataset": "Medicaid dental paid per claim line by CDT code and state, 2018-2024",
+    "geolocation": "Provider NPI (servicing, else billing) joined to NPPES August 2026 practice address; 99.4% of dental lines matched",
+    "suppression": "HHS publishes a provider x code x month cell only if >= 12 claim lines AND >= 12 patients",
+    "measure": "paid_per_line_wavg = sum(paid)/sum(claim lines); median_cell/p25/p75 = distribution of paid/lines across published cells",
+    "period_note": "2024 preliminary; CHIP included; FFS + managed-care encounters; outpatient/professional only",
+    "generated": "2026-08-22",
+    "generated_by": "scripts/gen_medicaid_paid.py (DuckDB, outside the build)",
+    "license_derived": "CC BY 4.0 (Real Dental Costs derived tables)",
+    "labels_note": "Procedure labels are Real Dental Costs' own wording; CDT descriptors are copyright ADA and are not reproduced."
+  },
+  "code": "D5120",
+  "label": "complete lower denture",
+  "label_note": "Procedure label written by Real Dental Costs; CDT code cited by number only (CDT descriptors are © American Dental Association).",
+  "price_type": "medicaid_paid",
+  "measure": "Medicaid paid amount per claim line (sum of paid / sum of claim lines), USD. Paid ≠ allowed ≠ charge; not a consumer price.",
+  "provenance": {
+    "price_type": "medicaid_paid",
+    "basis": "observed",
+    "source_id": "hhs_tmsis_medicaid_provider_spending_2026_02_09",
+    "source": "HHS/CMS Medicaid Provider Spending by HCPCS (T-MSIS), v2026-02-09; provider NPI → state via NPPES (Aug 2026)",
+    "source_url": "https://opendata.hhs.gov/datasets/medicaid-provider-spending/",
+    "observation_type": "Medicaid paid per claim line, code D5120 (FFS + managed-care encounters + CHIP; cells suppressed below 12 lines / 12 patients)",
+    "period": "2023-2024",
+    "period_end": "2024-12",
+    "sample_n": 55880,
+    "geo_level": "national",
+    "updated": "2026-08-23",
+    "modeled": false,
+    "confidence": 72,
+    "confidence_note": "Paid amount per claim line, not an allowed amount or a consumer price; managed-care states may report nominal amounts; 2024 is preliminary."
+  },
+  "national": {
+    "period": "2023-2024",
+    "paid_per_line_wavg": 509.09,
+    "median_cell": 579.83,
+    "p25": 413.65,
+    "p75": 730.1,
+    "lines": 55880,
+    "patients": 51288,
+    "n_providers": 375,
+    "n_cells": 1987,
+    "by_year": {
+      "2018": {
+        "paid_per_line_wavg": 366.11,
+        "median_cell": 374.62,
+        "p25": 309.01,
+        "p75": 466.25,
+        "lines": 19546,
+        "patients": 17983,
+        "n_providers": 218,
+        "n_cells": 847
+      },
+      "2019": {
+        "paid_per_line_wavg": 380.65,
+        "median_cell": 376.35,
+        "p25": 327.59,
+        "p75": 461.7,
+        "lines": 17915,
+        "patients": 16680,
+        "n_providers": 198,
+        "n_cells": 817
+      },
+      "2020": {
+        "paid_per_line_wavg": 417.64,
+        "median_cell": 377.78,
+        "p25": 322.36,
+        "p75": 495,
+        "lines": 12918,
+        "patients": 12080,
+        "n_providers": 175,
+        "n_cells": 589
+      },
+      "2021": {
+        "paid_per_line_wavg": 440.1,
+        "median_cell": 435.31,
+        "p25": 339.74,
+        "p75": 615,
+        "lines": 20258,
+        "patients": 18934,
+        "n_providers": 217,
+        "n_cells": 809
+      },
+      "2022": {
+        "paid_per_line_wavg": 486.88,
+        "median_cell": 525.75,
+        "p25": 402.19,
+        "p75": 699.26,
+        "lines": 30029,
+        "patients": 28933,
+        "n_providers": 218,
+        "n_cells": 874
+      },
+      "2023": {
+        "paid_per_line_wavg": 516.55,
+        "median_cell": 567.72,
+        "p25": 402.39,
+        "p75": 724.7,
+        "lines": 33421,
+        "patients": 31796,
+        "n_providers": 276,
+        "n_cells": 1058
+      },
+      "2024": {
+        "paid_per_line_wavg": 497.99,
+        "median_cell": 611.52,
+        "p25": 435.95,
+        "p75": 736.7,
+        "lines": 22459,
+        "patients": 19492,
+        "n_providers": 246,
+        "n_cells": 929
+      }
+    }
+  },
+  "cash_benchmark": {
+    "procedure_id": "dentures",
+    "procedure_slug": "dentures",
+    "label": "Full set of dentures (both arches)",
+    "national_low_usd": 1509,
+    "national_avg_usd": 1953,
+    "national_high_usd": 3620,
+    "basis": "observed",
+    "url": "https://realdentalcosts.com/api/v1/procedure/dentures.json",
+    "ratio_cash_avg_to_medicaid_paid": 3.8
+  },
+  "states": [
+    {
+      "state": "Alaska",
+      "code": "AK",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": null,
+      "confidence": null,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 1145.25,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-01-01",
+        "source_url": "https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Fee_Schedules/Fee_Schedule_Dental_FY2026.pdf",
+        "source_kind": "pdf",
+        "sha256": "dfe8186ff728984a9bbab11f67606e0be557d8c668ce7581df74f1a14678c4bb",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": null
+      },
+      "by_year": {
+        "2020": {
+          "paid_per_line_wavg": 715.78,
+          "median_cell": 827.12,
+          "p25": 668.06,
+          "p75": 986.19,
+          "lines": 40,
+          "patients": 25,
+          "n_providers": 2,
+          "n_cells": 2
+        },
+        "2021": {
+          "paid_per_line_wavg": 740.01,
+          "median_cell": 954.38,
+          "p25": 712.97,
+          "p75": 1049.81,
+          "lines": 65,
+          "patients": 43,
+          "n_providers": 2,
+          "n_cells": 3
+        },
+        "2022": {
+          "paid_per_line_wavg": 910.08,
+          "median_cell": 917.02,
+          "p25": 890.99,
+          "p75": 943.04,
+          "lines": 30,
+          "patients": 25,
+          "n_providers": 1,
+          "n_cells": 2
+        }
+      }
+    },
+    {
+      "state": "Alabama",
+      "code": "AL",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": null,
+      "confidence": null,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 624,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2025-10-01",
+        "source_url": "https://medicaid.alabama.gov/content/Gated/7.3G_Fee_Schedules/7.3G_Dental_Fee_Schedule_10-1-25.pdf",
+        "source_kind": "pdf",
+        "sha256": "54735bd348635683d2ff3b418124d15178d2eb13bb7e0d1cd1050964171a59b5",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": null
+      },
+      "by_year": {}
+    },
+    {
+      "state": "Arkansas",
+      "code": "AR",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 165.5,
+        "median_cell": 178.29,
+        "p25": 148.57,
+        "p75": 192,
+        "lines": 230,
+        "patients": 215,
+        "n_providers": 1,
+        "n_cells": 13
+      },
+      "confidence": 80,
+      "official_fee": null,
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 159.34,
+          "median_cell": 269.17,
+          "p25": 59.81,
+          "p75": 277.04,
+          "lines": 156,
+          "patients": 70,
+          "n_providers": 2,
+          "n_cells": 5
+        },
+        "2019": {
+          "paid_per_line_wavg": 150.84,
+          "median_cell": 145.41,
+          "p25": 139.5,
+          "p75": 154.51,
+          "lines": 73,
+          "patients": 60,
+          "n_providers": 1,
+          "n_cells": 4
+        },
+        "2020": {
+          "paid_per_line_wavg": 77.19,
+          "median_cell": 77.19,
+          "p25": 77.19,
+          "p75": 77.19,
+          "lines": 18,
+          "patients": 12,
+          "n_providers": 1,
+          "n_cells": 1
+        },
+        "2021": {
+          "paid_per_line_wavg": 181.17,
+          "median_cell": 180.8,
+          "p25": 168.13,
+          "p75": 191.27,
+          "lines": 177,
+          "patients": 170,
+          "n_providers": 1,
+          "n_cells": 10
+        },
+        "2022": {
+          "paid_per_line_wavg": 145.84,
+          "median_cell": 138.67,
+          "p25": 127.11,
+          "p75": 154.16,
+          "lines": 85,
+          "patients": 78,
+          "n_providers": 1,
+          "n_cells": 5
+        },
+        "2023": {
+          "paid_per_line_wavg": 185.14,
+          "median_cell": 191.33,
+          "p25": 181.38,
+          "p75": 192,
+          "lines": 91,
+          "patients": 89,
+          "n_providers": 1,
+          "n_cells": 6
+        },
+        "2024": {
+          "paid_per_line_wavg": 152.63,
+          "median_cell": 148.57,
+          "p25": 138.03,
+          "p75": 174.91,
+          "lines": 139,
+          "patients": 126,
+          "n_providers": 1,
+          "n_cells": 7
+        }
+      }
+    },
+    {
+      "state": "Arizona",
+      "code": "AZ",
+      "quality_flag": "nominal_amounts_suspected",
+      "quality_evidence": "Managed-care encounters likely carry nominal paid amounts: D0120 median 7$ vs US 26$; D1110 median 14$ vs US 47$; D2392 median 33$ vs US 79$",
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 465.74,
+        "median_cell": 452.55,
+        "p25": 423.27,
+        "p75": 576.27,
+        "lines": 91,
+        "patients": 81,
+        "n_providers": 2,
+        "n_cells": 6
+      },
+      "confidence": 70,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 796.21,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-07-01",
+        "source_url": "https://www.azahcccs.gov/PlansProviders/Downloads/FFSrates/Dental/FY26_DentalRates_07012026.xlsx",
+        "source_kind": "xlsx",
+        "sha256": "195ec2b4761f2f0e676d9b1eb342e2c9920ac5e486b18c4b4e321b2434602974",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "fee_usd = statewide FFS rate; fee_alt_usd = Flagstaff rate when different; source = AHCCCS Dental FFS schedule effective 2026-07-01; BR (By Report) = null",
+        "ratio_fee_to_paid": 1.71
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 511.51,
+          "median_cell": 538,
+          "p25": 376.35,
+          "p75": 711.12,
+          "lines": 69,
+          "patients": 67,
+          "n_providers": 2,
+          "n_cells": 4
+        },
+        "2020": {
+          "paid_per_line_wavg": 347.4,
+          "median_cell": 347.4,
+          "p25": 347.4,
+          "p75": 347.4,
+          "lines": 13,
+          "patients": 13,
+          "n_providers": 1,
+          "n_cells": 1
+        },
+        "2021": {
+          "paid_per_line_wavg": 615,
+          "median_cell": 615,
+          "p25": 615,
+          "p75": 615,
+          "lines": 12,
+          "patients": 12,
+          "n_providers": 1,
+          "n_cells": 1
+        },
+        "2023": {
+          "paid_per_line_wavg": 465.74,
+          "median_cell": 452.55,
+          "p25": 423.27,
+          "p75": 576.27,
+          "lines": 91,
+          "patients": 81,
+          "n_providers": 2,
+          "n_cells": 6
+        }
+      }
+    },
+    {
+      "state": "California",
+      "code": "CA",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 605.71,
+        "median_cell": 630,
+        "p25": 630,
+        "p75": 630,
+        "lines": 1232,
+        "patients": 1219,
+        "n_providers": 27,
+        "n_cells": 81
+      },
+      "confidence": 86,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 450,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-05-01",
+        "source_url": "https://dental.dhcs.ca.gov/MCD_documents/providers/provider_handbook/PHB_section_05_MOC_SMA.pdf",
+        "source_kind": "pdf",
+        "sha256": "b3ceb0b63413c5c3cb873b4864ea8a0fcaac28b1ff89e7716e013b7fe442dd71",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 0.74
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 577.82,
+          "median_cell": 630,
+          "p25": 610.62,
+          "p75": 630,
+          "lines": 603,
+          "patients": 594,
+          "n_providers": 15,
+          "n_cells": 39
+        },
+        "2019": {
+          "paid_per_line_wavg": 529.59,
+          "median_cell": 630,
+          "p25": 627.19,
+          "p75": 630,
+          "lines": 589,
+          "patients": 563,
+          "n_providers": 20,
+          "n_cells": 40
+        },
+        "2020": {
+          "paid_per_line_wavg": 542.06,
+          "median_cell": 630,
+          "p25": 577.5,
+          "p75": 630,
+          "lines": 523,
+          "patients": 501,
+          "n_providers": 15,
+          "n_cells": 34
+        },
+        "2021": {
+          "paid_per_line_wavg": 599.75,
+          "median_cell": 630,
+          "p25": 619.53,
+          "p75": 630,
+          "lines": 1070,
+          "patients": 1043,
+          "n_providers": 23,
+          "n_cells": 63
+        },
+        "2022": {
+          "paid_per_line_wavg": 529.74,
+          "median_cell": 630,
+          "p25": 612.47,
+          "p75": 630,
+          "lines": 1348,
+          "patients": 1306,
+          "n_providers": 21,
+          "n_cells": 62
+        },
+        "2023": {
+          "paid_per_line_wavg": 602.79,
+          "median_cell": 630,
+          "p25": 630,
+          "p75": 630,
+          "lines": 737,
+          "patients": 732,
+          "n_providers": 21,
+          "n_cells": 50
+        },
+        "2024": {
+          "paid_per_line_wavg": 610.05,
+          "median_cell": 630,
+          "p25": 623.44,
+          "p75": 630,
+          "lines": 495,
+          "patients": 487,
+          "n_providers": 15,
+          "n_cells": 31
+        }
+      }
+    },
+    {
+      "state": "Colorado",
+      "code": "CO",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": null,
+      "confidence": null,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 835.88,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-07-01",
+        "source_url": "https://www.dentaquest.com/content/dam/dentaquest/en/providers/colorado/co-standard-dental-fee-schedule.pdf.coredownload.inline.pdf",
+        "source_kind": "pdf",
+        "sha256": "d3ca26ff59a12fa48ed081163e084b8b6b04fc04ae3ababdda5c5821e1933f9a",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": null
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 769.25,
+          "median_cell": 769.25,
+          "p25": 769.09,
+          "p75": 769.4,
+          "lines": 24,
+          "patients": 24,
+          "n_providers": 2,
+          "n_cells": 2
+        },
+        "2019": {
+          "paid_per_line_wavg": 783.41,
+          "median_cell": 783.41,
+          "p25": 783.41,
+          "p75": 783.41,
+          "lines": 16,
+          "patients": 16,
+          "n_providers": 1,
+          "n_cells": 1
+        },
+        "2020": {
+          "paid_per_line_wavg": 551.22,
+          "median_cell": 580.36,
+          "p25": 478.36,
+          "p75": 682.37,
+          "lines": 28,
+          "patients": 28,
+          "n_providers": 2,
+          "n_cells": 2
+        },
+        "2022": {
+          "paid_per_line_wavg": 795.58,
+          "median_cell": 795.94,
+          "p25": 795.57,
+          "p75": 795.94,
+          "lines": 53,
+          "patients": 53,
+          "n_providers": 3,
+          "n_cells": 4
+        }
+      }
+    },
+    {
+      "state": "Connecticut",
+      "code": "CT",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": null,
+      "confidence": null,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 692.9,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-05-01",
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/2026/medicaid_fee_schedule_2026_ct_adult.pdf?rev=abdf35340d1949c69856f8691cbdaf35&hash=B5409B2C57FFEBD39BF70D11A0431B9F",
+        "source_kind": "pdf",
+        "sha256": "f23c56c428d60aa355391094b5c2f7a10edb24b44d8f93f3491261889b8fad12",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": null
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 386.73,
+          "median_cell": 395.94,
+          "p25": 356.35,
+          "p75": 419.7,
+          "lines": 43,
+          "patients": 37,
+          "n_providers": 3,
+          "n_cells": 3
+        },
+        "2020": {
+          "paid_per_line_wavg": 554.32,
+          "median_cell": 554.32,
+          "p25": 554.32,
+          "p75": 554.32,
+          "lines": 12,
+          "patients": 12,
+          "n_providers": 1,
+          "n_cells": 1
+        },
+        "2022": {
+          "paid_per_line_wavg": 611.52,
+          "median_cell": 611.52,
+          "p25": 611.52,
+          "p75": 611.52,
+          "lines": 12,
+          "patients": 12,
+          "n_providers": 1,
+          "n_cells": 1
+        }
+      }
+    },
+    {
+      "state": "District of Columbia",
+      "code": "DC",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": null,
+      "confidence": null,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 1060.9,
+        "fee_alt_usd": 1193.51,
+        "fee_alt_label": "second fee column (see notes)",
+        "effective_date": "2026-07-04",
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/2026/medicaid_fee_schedule_2026_dc.pdf?rev=2f35ea1d25f240148b6e26a543a300da&hash=65735C6B30A4E208901B0C7A1F5111C7",
+        "source_kind": "pdf",
+        "sha256": "596d9b9f0fb7809c434711433940efb339270f565b16ba162cc028858876b7af",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": null
+      },
+      "by_year": {}
+    },
+    {
+      "state": "Delaware",
+      "code": "DE",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": null,
+      "confidence": null,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 2077.07,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-04-01",
+        "source_url": "https://medicaidpublications.dhss.delaware.gov/docs/DesktopModules/Bring2mind/DMX/API/Entries/Download?Command=Core_Download&EntryId=2012&language=en-US&PortalId=0&TabId=94",
+        "source_kind": "pdf",
+        "sha256": "ade50002c445e250bb452b68383d1d161841a65f092ff038d7b45688285937a4",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": null
+      },
+      "by_year": {}
+    },
+    {
+      "state": "Florida",
+      "code": "FL",
+      "quality_flag": "nominal_amounts_suspected",
+      "quality_evidence": "Managed-care encounters likely carry nominal paid amounts: D0120 median 13$ vs US 26$; D1110 median 14$ vs US 47$; D2392 median 33$ vs US 79$; D7140 median 25$ vs US 60$",
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 329.17,
+        "median_cell": 279.33,
+        "p25": 195.56,
+        "p75": 388.76,
+        "lines": 249,
+        "patients": 245,
+        "n_providers": 5,
+        "n_cells": 18
+      },
+      "confidence": 77,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 311.37,
+        "fee_alt_usd": 462.78,
+        "fee_alt_label": "children's rate (ages 0-20)",
+        "effective_date": "2026-01-01",
+        "source_url": "https://ahca.myflorida.com/content/download/28211/file/2026%20Dental%20Fee%20Schedule.pdf",
+        "source_kind": "pdf",
+        "sha256": "be3be655e454e3811b299d0d3a203155092cc217075b94a1492353f7376ee03a",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 0.95
+      },
+      "by_year": {
+        "2020": {
+          "paid_per_line_wavg": 147.85,
+          "median_cell": 137.31,
+          "p25": 48.02,
+          "p75": 179.92,
+          "lines": 160,
+          "patients": 156,
+          "n_providers": 6,
+          "n_cells": 11
+        },
+        "2021": {
+          "paid_per_line_wavg": 256.08,
+          "median_cell": 275.25,
+          "p25": 155,
+          "p75": 331.01,
+          "lines": 252,
+          "patients": 248,
+          "n_providers": 9,
+          "n_cells": 17
+        },
+        "2022": {
+          "paid_per_line_wavg": 363.14,
+          "median_cell": 348.81,
+          "p25": 289.16,
+          "p75": 489.77,
+          "lines": 131,
+          "patients": 130,
+          "n_providers": 5,
+          "n_cells": 10
+        },
+        "2023": {
+          "paid_per_line_wavg": 350.12,
+          "median_cell": 304.53,
+          "p25": 212.95,
+          "p75": 404.71,
+          "lines": 168,
+          "patients": 166,
+          "n_providers": 5,
+          "n_cells": 12
+        },
+        "2024": {
+          "paid_per_line_wavg": 285.71,
+          "median_cell": 234.14,
+          "p25": 145.07,
+          "p75": 293.84,
+          "lines": 81,
+          "patients": 79,
+          "n_providers": 3,
+          "n_cells": 6
+        }
+      }
+    },
+    {
+      "state": "Georgia",
+      "code": "GA",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": null,
+      "confidence": null,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 690.62,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-07-01",
+        "source_url": "https://www.mmis.georgia.gov/portal/Portals/0/StaticContent/Public/ALL/Handbooks/Dental%20Services%20Q3%20July%202026%2020260630183845.pdf",
+        "source_kind": "pdf",
+        "sha256": "f3a7b0f08bc79fbb90beaec7f13db03072114bdc97c1f5030c1cbe2d69bc5d91",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": null
+      },
+      "by_year": {
+        "2020": {
+          "paid_per_line_wavg": 376.35,
+          "median_cell": 376.35,
+          "p25": 376.35,
+          "p75": 376.35,
+          "lines": 14,
+          "patients": 14,
+          "n_providers": 1,
+          "n_cells": 1
+        }
+      }
+    },
+    {
+      "state": "Hawaii",
+      "code": "HI",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 663.66,
+        "median_cell": 663.66,
+        "p25": 663.66,
+        "p75": 663.66,
+        "lines": 12,
+        "patients": 12,
+        "n_providers": 1,
+        "n_cells": 1
+      },
+      "confidence": 66,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 663.66,
+        "fee_alt_usd": 718.97,
+        "fee_alt_label": "neighbor islands rate",
+        "effective_date": "2026-04-01",
+        "source_url": "https://medquest.hawaii.gov/content/dam/formsanddocuments/plans-and-providers/fee-for-service/fee-schedules/2026%20Medicaid%20Dental%20Fees%20-%20Final.pdf",
+        "source_kind": "pdf",
+        "sha256": "32d202c266b6d8edd39cd3d820f27d85a672a8d19d81e7fa880cd4aeaca57cec",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1
+      },
+      "by_year": {
+        "2024": {
+          "paid_per_line_wavg": 663.66,
+          "median_cell": 663.66,
+          "p25": 663.66,
+          "p75": 663.66,
+          "lines": 12,
+          "patients": 12,
+          "n_providers": 1,
+          "n_cells": 1
+        }
+      }
+    },
+    {
+      "state": "Iowa",
+      "code": "IA",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 567.37,
+        "median_cell": 579.83,
+        "p25": 540.2,
+        "p75": 579.83,
+        "lines": 620,
+        "patients": 616,
+        "n_providers": 6,
+        "n_cells": 40
+      },
+      "confidence": 84,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 670.54,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-01-01",
+        "source_url": "https://secureapp.dhs.state.ia.us/medicaidfeesched/X04.xml",
+        "source_kind": "xml",
+        "sha256": "0f09167cd83a8e90ab70a8c5b020210bbb41abc80405f846765e931a5dade219",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.18
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 517.26,
+          "median_cell": 529.01,
+          "p25": 512.11,
+          "p75": 548.16,
+          "lines": 362,
+          "patients": 355,
+          "n_providers": 4,
+          "n_cells": 18
+        },
+        "2019": {
+          "paid_per_line_wavg": 431.86,
+          "median_cell": 473.19,
+          "p25": 373.1,
+          "p75": 526.3,
+          "lines": 514,
+          "patients": 419,
+          "n_providers": 5,
+          "n_cells": 22
+        },
+        "2020": {
+          "paid_per_line_wavg": 519.82,
+          "median_cell": 538.56,
+          "p25": 485.55,
+          "p75": 553.59,
+          "lines": 191,
+          "patients": 180,
+          "n_providers": 4,
+          "n_cells": 12
+        },
+        "2021": {
+          "paid_per_line_wavg": 499.62,
+          "median_cell": 496.64,
+          "p25": 480.67,
+          "p75": 527.47,
+          "lines": 384,
+          "patients": 369,
+          "n_providers": 3,
+          "n_cells": 21
+        },
+        "2022": {
+          "paid_per_line_wavg": 512.68,
+          "median_cell": 525.71,
+          "p25": 486.03,
+          "p75": 542.76,
+          "lines": 314,
+          "patients": 308,
+          "n_providers": 3,
+          "n_cells": 19
+        },
+        "2023": {
+          "paid_per_line_wavg": 540.86,
+          "median_cell": 561.98,
+          "p25": 531.51,
+          "p75": 579.83,
+          "lines": 315,
+          "patients": 312,
+          "n_providers": 4,
+          "n_cells": 21
+        },
+        "2024": {
+          "paid_per_line_wavg": 594.76,
+          "median_cell": 579.83,
+          "p25": 579.82,
+          "p75": 579.83,
+          "lines": 305,
+          "patients": 304,
+          "n_providers": 4,
+          "n_cells": 19
+        }
+      }
+    },
+    {
+      "state": "Idaho",
+      "code": "ID",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 858.08,
+        "median_cell": 892.6,
+        "p25": 741.04,
+        "p75": 972.22,
+        "lines": 1458,
+        "patients": 1449,
+        "n_providers": 9,
+        "n_cells": 72
+      },
+      "confidence": 83,
+      "official_fee": null,
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 651.37,
+          "median_cell": 777.27,
+          "p25": 378.92,
+          "p75": 932.72,
+          "lines": 252,
+          "patients": 250,
+          "n_providers": 6,
+          "n_cells": 17
+        },
+        "2019": {
+          "paid_per_line_wavg": 625.12,
+          "median_cell": 666.23,
+          "p25": 487.55,
+          "p75": 903.57,
+          "lines": 258,
+          "patients": 254,
+          "n_providers": 5,
+          "n_cells": 17
+        },
+        "2020": {
+          "paid_per_line_wavg": 905.36,
+          "median_cell": 972.06,
+          "p25": 847.37,
+          "p75": 1035.63,
+          "lines": 957,
+          "patients": 952,
+          "n_providers": 6,
+          "n_cells": 41
+        },
+        "2021": {
+          "paid_per_line_wavg": 969.02,
+          "median_cell": 996,
+          "p25": 932.77,
+          "p75": 1072.62,
+          "lines": 933,
+          "patients": 928,
+          "n_providers": 5,
+          "n_cells": 37
+        },
+        "2022": {
+          "paid_per_line_wavg": 950.09,
+          "median_cell": 970.02,
+          "p25": 905.88,
+          "p75": 991.68,
+          "lines": 1116,
+          "patients": 1108,
+          "n_providers": 9,
+          "n_cells": 46
+        },
+        "2023": {
+          "paid_per_line_wavg": 836.15,
+          "median_cell": 911.54,
+          "p25": 658.09,
+          "p75": 1031.47,
+          "lines": 697,
+          "patients": 692,
+          "n_providers": 5,
+          "n_cells": 32
+        },
+        "2024": {
+          "paid_per_line_wavg": 878.17,
+          "median_cell": 892.6,
+          "p25": 838.89,
+          "p75": 926.68,
+          "lines": 761,
+          "patients": 757,
+          "n_providers": 9,
+          "n_cells": 40
+        }
+      }
+    },
+    {
+      "state": "Illinois",
+      "code": "IL",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 431.25,
+        "median_cell": 444.09,
+        "p25": 431.42,
+        "p75": 444.09,
+        "lines": 2430,
+        "patients": 2259,
+        "n_providers": 34,
+        "n_cells": 130
+      },
+      "confidence": 86,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 444.09,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-01-01",
+        "source_url": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/medicaidreimbursement/dental/01202026dfseffective01012026.pdf",
+        "source_kind": "pdf",
+        "sha256": "8e647b8b6df9bcd3eea576fe48f7e4f233ac7c2b3faf6a531fefef3cc6f59679",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "first two fee columns captured (fee_usd = first column)",
+        "ratio_fee_to_paid": 1.03
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 364.77,
+          "median_cell": 376.35,
+          "p25": 376.35,
+          "p75": 376.35,
+          "lines": 762,
+          "patients": 733,
+          "n_providers": 15,
+          "n_cells": 47
+        },
+        "2019": {
+          "paid_per_line_wavg": 358.2,
+          "median_cell": 376.35,
+          "p25": 354.83,
+          "p75": 376.35,
+          "lines": 781,
+          "patients": 739,
+          "n_providers": 18,
+          "n_cells": 47
+        },
+        "2020": {
+          "paid_per_line_wavg": 366.44,
+          "median_cell": 376.35,
+          "p25": 371.87,
+          "p75": 376.35,
+          "lines": 599,
+          "patients": 564,
+          "n_providers": 15,
+          "n_cells": 35
+        },
+        "2021": {
+          "paid_per_line_wavg": 366.52,
+          "median_cell": 376.35,
+          "p25": 357.28,
+          "p75": 376.35,
+          "lines": 665,
+          "patients": 652,
+          "n_providers": 15,
+          "n_cells": 36
+        },
+        "2022": {
+          "paid_per_line_wavg": 460.28,
+          "median_cell": 444.09,
+          "p25": 444.09,
+          "p75": 444.09,
+          "lines": 953,
+          "patients": 949,
+          "n_providers": 13,
+          "n_cells": 48
+        },
+        "2023": {
+          "paid_per_line_wavg": 445.2,
+          "median_cell": 444.09,
+          "p25": 417.29,
+          "p75": 444.09,
+          "lines": 1189,
+          "patients": 1174,
+          "n_providers": 25,
+          "n_cells": 67
+        },
+        "2024": {
+          "paid_per_line_wavg": 417.87,
+          "median_cell": 440.98,
+          "p25": 434.77,
+          "p75": 444.09,
+          "lines": 1241,
+          "patients": 1085,
+          "n_providers": 20,
+          "n_cells": 63
+        }
+      }
+    },
+    {
+      "state": "Indiana",
+      "code": "IN",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 467.51,
+        "median_cell": 489,
+        "p25": 431.33,
+        "p75": 525.26,
+        "lines": 1959,
+        "patients": 1739,
+        "n_providers": 23,
+        "n_cells": 98
+      },
+      "confidence": 84,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 562.39,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2024-12-12",
+        "source_url": "https://provider.indianamedicaid.com/ihcp/Publications/MaxFee/Professional%20Fee%20Schedule.xlsx",
+        "source_kind": "xlsx",
+        "sha256": "5402dfebea2747b187cee637228257593b5cc0d754064a1d8b87de164364ef6a",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.2
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 279.15,
+          "median_cell": 256.41,
+          "p25": 142.34,
+          "p75": 384.19,
+          "lines": 1006,
+          "patients": 948,
+          "n_providers": 17,
+          "n_cells": 47
+        },
+        "2019": {
+          "paid_per_line_wavg": 399.94,
+          "median_cell": 395.08,
+          "p25": 369.85,
+          "p75": 437.5,
+          "lines": 771,
+          "patients": 718,
+          "n_providers": 9,
+          "n_cells": 44
+        },
+        "2020": {
+          "paid_per_line_wavg": 417.87,
+          "median_cell": 441.16,
+          "p25": 382.72,
+          "p75": 462.53,
+          "lines": 627,
+          "patients": 578,
+          "n_providers": 10,
+          "n_cells": 36
+        },
+        "2021": {
+          "paid_per_line_wavg": 429.51,
+          "median_cell": 443.05,
+          "p25": 375.24,
+          "p75": 483.73,
+          "lines": 959,
+          "patients": 905,
+          "n_providers": 15,
+          "n_cells": 56
+        },
+        "2022": {
+          "paid_per_line_wavg": 461.17,
+          "median_cell": 487.75,
+          "p25": 422.14,
+          "p75": 510.47,
+          "lines": 1189,
+          "patients": 1122,
+          "n_providers": 15,
+          "n_cells": 64
+        },
+        "2023": {
+          "paid_per_line_wavg": 444.37,
+          "median_cell": 468.82,
+          "p25": 413.68,
+          "p75": 511.78,
+          "lines": 1296,
+          "patients": 1123,
+          "n_providers": 17,
+          "n_cells": 68
+        },
+        "2024": {
+          "paid_per_line_wavg": 512.74,
+          "median_cell": 527.97,
+          "p25": 478.99,
+          "p75": 562.39,
+          "lines": 663,
+          "patients": 616,
+          "n_providers": 11,
+          "n_cells": 30
+        }
+      }
+    },
+    {
+      "state": "Kansas",
+      "code": "KS",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 1476.03,
+        "median_cell": 1500,
+        "p25": 1484.38,
+        "p75": 1500,
+        "lines": 73,
+        "patients": 72,
+        "n_providers": 1,
+        "n_cells": 5
+      },
+      "confidence": 71,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 1107.92,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": null,
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/medicaid-fee-schedule/medicaid_fee_schedule_2025_ks.pdf?rev=4cfe663ed9e64656b8219b0837e7e48d&hash=B359BAE66BEE25A403118E1366EE0E94",
+        "source_kind": "pdf",
+        "sha256": "20ea6a1a77c9f5e25424026cbd9c19711bc152788993861ea15e0f488ff755f6",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 0.75
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 639.48,
+          "median_cell": 639.64,
+          "p25": 504.53,
+          "p75": 776.61,
+          "lines": 146,
+          "patients": 143,
+          "n_providers": 2,
+          "n_cells": 10
+        },
+        "2019": {
+          "paid_per_line_wavg": 648.54,
+          "median_cell": 780.5,
+          "p25": 671.37,
+          "p75": 784.38,
+          "lines": 61,
+          "patients": 58,
+          "n_providers": 2,
+          "n_cells": 4
+        },
+        "2021": {
+          "paid_per_line_wavg": 587.32,
+          "median_cell": 623.76,
+          "p25": 510.79,
+          "p75": 736.72,
+          "lines": 31,
+          "patients": 27,
+          "n_providers": 2,
+          "n_cells": 2
+        },
+        "2022": {
+          "paid_per_line_wavg": 563.91,
+          "median_cell": 489.2,
+          "p25": 467.37,
+          "p75": 639.16,
+          "lines": 44,
+          "patients": 43,
+          "n_providers": 2,
+          "n_cells": 3
+        },
+        "2023": {
+          "paid_per_line_wavg": 1470.83,
+          "median_cell": 1492.19,
+          "p25": 1461.5,
+          "p75": 1500,
+          "lines": 60,
+          "patients": 59,
+          "n_providers": 1,
+          "n_cells": 4
+        },
+        "2024": {
+          "paid_per_line_wavg": 1500,
+          "median_cell": 1500,
+          "p25": 1500,
+          "p75": 1500,
+          "lines": 13,
+          "patients": 13,
+          "n_providers": 1,
+          "n_cells": 1
+        }
+      }
+    },
+    {
+      "state": "Kentucky",
+      "code": "KY",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 582.13,
+        "median_cell": 611.73,
+        "p25": 564.67,
+        "p75": 611.73,
+        "lines": 1991,
+        "patients": 1941,
+        "n_providers": 24,
+        "n_cells": 113
+      },
+      "confidence": 85,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 611.73,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-01-01",
+        "source_url": "https://www.chfs.ky.gov/agencies/dms/DMSFeeRateSchedules/2026DentalFeeSchedule.pdf",
+        "source_kind": "pdf",
+        "sha256": "8a8c94438077074f23e803fd227bd03b895e9619754ce3633034319bc08e5007",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.05
+      },
+      "by_year": {
+        "2023": {
+          "paid_per_line_wavg": 574.71,
+          "median_cell": 611.73,
+          "p25": 564.67,
+          "p75": 611.73,
+          "lines": 850,
+          "patients": 827,
+          "n_providers": 16,
+          "n_cells": 53
+        },
+        "2024": {
+          "paid_per_line_wavg": 587.67,
+          "median_cell": 611.73,
+          "p25": 577.32,
+          "p75": 611.73,
+          "lines": 1141,
+          "patients": 1114,
+          "n_providers": 18,
+          "n_cells": 60
+        }
+      }
+    },
+    {
+      "state": "Louisiana",
+      "code": "LA",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 488.6,
+        "median_cell": 491.94,
+        "p25": 404.77,
+        "p75": 662.34,
+        "lines": 656,
+        "patients": 539,
+        "n_providers": 8,
+        "n_cells": 38
+      },
+      "confidence": 80,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 837.66,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-01-01",
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/2026/medicaid_fee_schedule_2026_la_child.pdf?rev=1d59451e616c4a45b6f20919fdb49a06&hash=9B2C1617CCEEBD86ACDC9FF6FECE2F53",
+        "source_kind": "pdf",
+        "sha256": "0371dac6bd52c66c0161a1285e0cd62b06a8f646c59abf276a455caec73846b9",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.71
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 435.45,
+          "median_cell": 465.88,
+          "p25": 426.34,
+          "p75": 495,
+          "lines": 992,
+          "patients": 921,
+          "n_providers": 9,
+          "n_cells": 55
+        },
+        "2019": {
+          "paid_per_line_wavg": 456.18,
+          "median_cell": 468.95,
+          "p25": 434.11,
+          "p75": 495,
+          "lines": 804,
+          "patients": 767,
+          "n_providers": 10,
+          "n_cells": 49
+        },
+        "2020": {
+          "paid_per_line_wavg": 458.86,
+          "median_cell": 477.35,
+          "p25": 462,
+          "p75": 495,
+          "lines": 481,
+          "patients": 456,
+          "n_providers": 7,
+          "n_cells": 29
+        },
+        "2021": {
+          "paid_per_line_wavg": 392.05,
+          "median_cell": 396,
+          "p25": 358.75,
+          "p75": 455.34,
+          "lines": 702,
+          "patients": 576,
+          "n_providers": 9,
+          "n_cells": 35
+        },
+        "2022": {
+          "paid_per_line_wavg": 401.68,
+          "median_cell": 415.67,
+          "p25": 383.94,
+          "p75": 458.19,
+          "lines": 488,
+          "patients": 412,
+          "n_providers": 5,
+          "n_cells": 28
+        },
+        "2023": {
+          "paid_per_line_wavg": 431.91,
+          "median_cell": 439.83,
+          "p25": 392.19,
+          "p75": 564.89,
+          "lines": 497,
+          "patients": 401,
+          "n_providers": 7,
+          "n_cells": 28
+        },
+        "2024": {
+          "paid_per_line_wavg": 665.82,
+          "median_cell": 669.71,
+          "p25": 577.54,
+          "p75": 773.95,
+          "lines": 159,
+          "patients": 138,
+          "n_providers": 5,
+          "n_cells": 10
+        }
+      }
+    },
+    {
+      "state": "Massachusetts",
+      "code": "MA",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 534.46,
+        "median_cell": 730,
+        "p25": 0,
+        "p75": 865.56,
+        "lines": 608,
+        "patients": 594,
+        "n_providers": 6,
+        "n_cells": 35
+      },
+      "confidence": 75,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 730,
+        "fee_alt_usd": 852,
+        "fee_alt_label": "children's rate (ages 0-20)",
+        "effective_date": "2025-10-02",
+        "source_url": "https://providers.massdhp.com/ORM/MADHP_ORM.PDF",
+        "source_kind": "pdf",
+        "sha256": "f6031a25403c46d98b237306efc073f3ad6e2a8c40504a1997d11880a4dd8376",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.37
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 496.4,
+          "median_cell": 627.69,
+          "p25": 388.74,
+          "p75": 666.92,
+          "lines": 100,
+          "patients": 79,
+          "n_providers": 4,
+          "n_cells": 6
+        },
+        "2019": {
+          "paid_per_line_wavg": 355.35,
+          "median_cell": 371.73,
+          "p25": 317.33,
+          "p75": 387.08,
+          "lines": 93,
+          "patients": 67,
+          "n_providers": 3,
+          "n_cells": 5
+        },
+        "2020": {
+          "paid_per_line_wavg": 680,
+          "median_cell": 680,
+          "p25": 680,
+          "p75": 680,
+          "lines": 13,
+          "patients": 13,
+          "n_providers": 1,
+          "n_cells": 1
+        },
+        "2021": {
+          "paid_per_line_wavg": 262.29,
+          "median_cell": 262.29,
+          "p25": 233.14,
+          "p75": 291.43,
+          "lines": 28,
+          "patients": 28,
+          "n_providers": 1,
+          "n_cells": 2
+        },
+        "2022": {
+          "paid_per_line_wavg": 747.67,
+          "median_cell": 674.85,
+          "p25": 674.85,
+          "p75": 877.31,
+          "lines": 76,
+          "patients": 76,
+          "n_providers": 1,
+          "n_cells": 5
+        },
+        "2023": {
+          "paid_per_line_wavg": 544.64,
+          "median_cell": 774.41,
+          "p25": 0,
+          "p75": 886.09,
+          "lines": 325,
+          "patients": 318,
+          "n_providers": 4,
+          "n_cells": 18
+        },
+        "2024": {
+          "paid_per_line_wavg": 522.76,
+          "median_cell": 608.33,
+          "p25": 0,
+          "p75": 851.43,
+          "lines": 283,
+          "patients": 276,
+          "n_providers": 4,
+          "n_cells": 17
+        }
+      }
+    },
+    {
+      "state": "Maryland",
+      "code": "MD",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 210.34,
+        "median_cell": 0,
+        "p25": 0,
+        "p75": 496.79,
+        "lines": 445,
+        "patients": 399,
+        "n_providers": 2,
+        "n_cells": 22
+      },
+      "confidence": 75,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 375,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2023-08-01",
+        "source_url": "https://health.maryland.gov/mmcp/Documents/2025%20Dental%20Fee%20Schedule%20and%20Procedure%20Codes.pdf",
+        "source_kind": "pdf",
+        "sha256": "094f604dddbde2e087623fac8a1bc5886fed05ddce99fd670bf6ff23b903948a",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.78
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 495,
+          "median_cell": 495,
+          "p25": 495,
+          "p75": 495,
+          "lines": 14,
+          "patients": 14,
+          "n_providers": 1,
+          "n_cells": 1
+        },
+        "2019": {
+          "paid_per_line_wavg": 455.4,
+          "median_cell": 462,
+          "p25": 459.64,
+          "p75": 495,
+          "lines": 71,
+          "patients": 68,
+          "n_providers": 2,
+          "n_cells": 5
+        },
+        "2020": {
+          "paid_per_line_wavg": 452.57,
+          "median_cell": 449.62,
+          "p25": 439.31,
+          "p75": 459.94,
+          "lines": 35,
+          "patients": 33,
+          "n_providers": 1,
+          "n_cells": 2
+        },
+        "2021": {
+          "paid_per_line_wavg": 231,
+          "median_cell": 231,
+          "p25": 231,
+          "p75": 231,
+          "lines": 15,
+          "patients": 14,
+          "n_providers": 1,
+          "n_cells": 1
+        },
+        "2023": {
+          "paid_per_line_wavg": 303.85,
+          "median_cell": 364.74,
+          "p25": 0,
+          "p75": 400.65,
+          "lines": 162,
+          "patients": 133,
+          "n_providers": 2,
+          "n_cells": 9
+        },
+        "2024": {
+          "paid_per_line_wavg": 156.81,
+          "median_cell": 0,
+          "p25": 0,
+          "p75": 528.84,
+          "lines": 283,
+          "patients": 266,
+          "n_providers": 2,
+          "n_cells": 13
+        }
+      }
+    },
+    {
+      "state": "Maine",
+      "code": "ME",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 647.77,
+        "median_cell": 656.61,
+        "p25": 629.11,
+        "p75": 686.98,
+        "lines": 968,
+        "patients": 944,
+        "n_providers": 4,
+        "n_cells": 48
+      },
+      "confidence": 85,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 751.02302352,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-07-01",
+        "source_url": "https://mainecare.maine.gov/Provider Fee Schedules/Rate Setting/Section 025 - Dental Services/Section 25 - Dental Services 2026.xlsx",
+        "source_kind": "xlsx",
+        "sha256": "b6371faf7c4fc073bbd5e8f8decc0ca9780c956e7e8813b531c13cebc93088c4",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.16
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 463.31,
+          "median_cell": 454.49,
+          "p25": 442.74,
+          "p75": 512.79,
+          "lines": 122,
+          "patients": 122,
+          "n_providers": 1,
+          "n_cells": 8
+        },
+        "2019": {
+          "paid_per_line_wavg": 462.55,
+          "median_cell": 436.47,
+          "p25": 427.82,
+          "p75": 491.42,
+          "lines": 167,
+          "patients": 167,
+          "n_providers": 1,
+          "n_cells": 10
+        },
+        "2020": {
+          "paid_per_line_wavg": 471.44,
+          "median_cell": 480.99,
+          "p25": 460.6,
+          "p75": 495.1,
+          "lines": 80,
+          "patients": 80,
+          "n_providers": 1,
+          "n_cells": 5
+        },
+        "2021": {
+          "paid_per_line_wavg": 476.38,
+          "median_cell": 477.93,
+          "p25": 456.62,
+          "p75": 499.9,
+          "lines": 43,
+          "patients": 43,
+          "n_providers": 1,
+          "n_cells": 3
+        },
+        "2022": {
+          "paid_per_line_wavg": 641.13,
+          "median_cell": 655.75,
+          "p25": 599.73,
+          "p75": 688.92,
+          "lines": 85,
+          "patients": 81,
+          "n_providers": 3,
+          "n_cells": 4
+        },
+        "2023": {
+          "paid_per_line_wavg": 643.6,
+          "median_cell": 654.27,
+          "p25": 627.24,
+          "p75": 686.98,
+          "lines": 572,
+          "patients": 556,
+          "n_providers": 4,
+          "n_cells": 29
+        },
+        "2024": {
+          "paid_per_line_wavg": 653.78,
+          "median_cell": 659.5,
+          "p25": 642.24,
+          "p75": 681.62,
+          "lines": 396,
+          "patients": 388,
+          "n_providers": 4,
+          "n_cells": 19
+        }
+      }
+    },
+    {
+      "state": "Michigan",
+      "code": "MI",
+      "quality_flag": "non_npi_identifiers",
+      "quality_evidence": "Michigan reports a large share of Medicaid dental dollars under non-NPI provider identifiers (participation understated).",
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 801.17,
+        "median_cell": 803.49,
+        "p25": 719.81,
+        "p75": 869.51,
+        "lines": 6315,
+        "patients": 6302,
+        "n_providers": 19,
+        "n_cells": 135
+      },
+      "confidence": 84,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 932,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-03-11",
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/2026/medicaid_fee_schedule_2026_mi.pdf?rev=123ae222877849159825be51926fe105&hash=F4842E185149AC17CDE3D2DEC083613F",
+        "source_kind": "pdf",
+        "sha256": "4c03422df5e793bde7922ae9a8df1fc0ea8104e8138e895e8ac325a1660fea22",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.16
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 457.76,
+          "median_cell": 429.38,
+          "p25": 366.15,
+          "p75": 483.53,
+          "lines": 3791,
+          "patients": 3763,
+          "n_providers": 20,
+          "n_cells": 81
+        },
+        "2019": {
+          "paid_per_line_wavg": 477.71,
+          "median_cell": 453.24,
+          "p25": 409.4,
+          "p75": 498.32,
+          "lines": 3934,
+          "patients": 3930,
+          "n_providers": 24,
+          "n_cells": 94
+        },
+        "2020": {
+          "paid_per_line_wavg": 500.8,
+          "median_cell": 489.42,
+          "p25": 448.73,
+          "p75": 525.54,
+          "lines": 2444,
+          "patients": 2433,
+          "n_providers": 17,
+          "n_cells": 49
+        },
+        "2021": {
+          "paid_per_line_wavg": 507.55,
+          "median_cell": 498.93,
+          "p25": 449.76,
+          "p75": 534.9,
+          "lines": 3172,
+          "patients": 3153,
+          "n_providers": 14,
+          "n_cells": 68
+        },
+        "2022": {
+          "paid_per_line_wavg": 514.22,
+          "median_cell": 509.72,
+          "p25": 481.23,
+          "p75": 549.57,
+          "lines": 2971,
+          "patients": 2958,
+          "n_providers": 13,
+          "n_cells": 55
+        },
+        "2023": {
+          "paid_per_line_wavg": 839.92,
+          "median_cell": 848.87,
+          "p25": 787.27,
+          "p75": 879.28,
+          "lines": 3593,
+          "patients": 3582,
+          "n_providers": 16,
+          "n_cells": 76
+        },
+        "2024": {
+          "paid_per_line_wavg": 750.01,
+          "median_cell": 735.58,
+          "p25": 660.8,
+          "p75": 802.4,
+          "lines": 2722,
+          "patients": 2720,
+          "n_providers": 13,
+          "n_cells": 59
+        }
+      }
+    },
+    {
+      "state": "Minnesota",
+      "code": "MN",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 1106.75,
+        "median_cell": 1102.33,
+        "p25": 1025.11,
+        "p75": 1192.84,
+        "lines": 429,
+        "patients": 424,
+        "n_providers": 9,
+        "n_cells": 31
+      },
+      "confidence": 82,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 479.56,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": null,
+        "source_url": "https://mn.gov/dhs/assets/mhcp-fee-schedule_tcm1053-294225.pdf",
+        "source_kind": "pdf",
+        "sha256": "38d4a3b1cf1a0aebbd6a7f6204e85d936305e45060c1b44fbc8d336417e3a701",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 0.43
+      },
+      "by_year": {
+        "2021": {
+          "paid_per_line_wavg": 809.8,
+          "median_cell": 817.92,
+          "p25": 784.67,
+          "p75": 879.15,
+          "lines": 85,
+          "patients": 84,
+          "n_providers": 4,
+          "n_cells": 6
+        },
+        "2022": {
+          "paid_per_line_wavg": 1122.18,
+          "median_cell": 1143.72,
+          "p25": 1027.8,
+          "p75": 1197.11,
+          "lines": 171,
+          "patients": 170,
+          "n_providers": 5,
+          "n_cells": 13
+        },
+        "2023": {
+          "paid_per_line_wavg": 1103.81,
+          "median_cell": 1083.59,
+          "p25": 1028.14,
+          "p75": 1194.4,
+          "lines": 251,
+          "patients": 250,
+          "n_providers": 8,
+          "n_cells": 18
+        },
+        "2024": {
+          "paid_per_line_wavg": 1110.9,
+          "median_cell": 1102.33,
+          "p25": 1023.72,
+          "p75": 1180.95,
+          "lines": 178,
+          "patients": 174,
+          "n_providers": 5,
+          "n_cells": 13
+        }
+      }
+    },
+    {
+      "state": "Missouri",
+      "code": "MO",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 444.09,
+        "median_cell": 444.09,
+        "p25": 444.09,
+        "p75": 444.09,
+        "lines": 12,
+        "patients": 12,
+        "n_providers": 1,
+        "n_cells": 1
+      },
+      "confidence": 66,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 1627.2,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-07-07",
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/2026/medicaid_fee_schedule_2026_mo.pdf?rev=1f9d23fca34d409d8991eb11f8e6f71d&hash=0825295FBAD1B87C76692CDB6B7B72D8",
+        "source_kind": "pdf",
+        "sha256": "cf30cb1d88e09b784e1645a88e8e0a7c6790a0f408403077e88aa06083055a83",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 3.66
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 151.76,
+          "median_cell": 160.96,
+          "p25": 148.13,
+          "p75": 173.79,
+          "lines": 53,
+          "patients": 25,
+          "n_providers": 1,
+          "n_cells": 2
+        },
+        "2019": {
+          "paid_per_line_wavg": 376.35,
+          "median_cell": 376.35,
+          "p25": 376.35,
+          "p75": 376.35,
+          "lines": 27,
+          "patients": 27,
+          "n_providers": 1,
+          "n_cells": 2
+        },
+        "2020": {
+          "paid_per_line_wavg": 376.35,
+          "median_cell": 376.35,
+          "p25": 376.35,
+          "p75": 376.35,
+          "lines": 22,
+          "patients": 14,
+          "n_providers": 1,
+          "n_cells": 1
+        },
+        "2021": {
+          "paid_per_line_wavg": 404.64,
+          "median_cell": 404.64,
+          "p25": 347.07,
+          "p75": 462.21,
+          "lines": 26,
+          "patients": 26,
+          "n_providers": 2,
+          "n_cells": 2
+        },
+        "2023": {
+          "paid_per_line_wavg": 444.09,
+          "median_cell": 444.09,
+          "p25": 444.09,
+          "p75": 444.09,
+          "lines": 12,
+          "patients": 12,
+          "n_providers": 1,
+          "n_cells": 1
+        }
+      }
+    },
+    {
+      "state": "Montana",
+      "code": "MT",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 837.72,
+        "median_cell": 869.4,
+        "p25": 820.33,
+        "p75": 894.56,
+        "lines": 58,
+        "patients": 54,
+        "n_providers": 2,
+        "n_cells": 4
+      },
+      "confidence": 70,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 988,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-01-01",
+        "source_url": "https://medicaidprovider.mt.gov/docs/feeschedules/2026/January2026DentalServicesFeeSchedule.pdf",
+        "source_kind": "pdf",
+        "sha256": "90998e8fc9c73140742e6e8032f7a041da05aa9a3c48dc47b9e5423d00c60ebf",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.18
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 741.62,
+          "median_cell": 741.04,
+          "p25": 718.95,
+          "p75": 782.01,
+          "lines": 143,
+          "patients": 133,
+          "n_providers": 6,
+          "n_cells": 7
+        },
+        "2022": {
+          "paid_per_line_wavg": 809.08,
+          "median_cell": 809.08,
+          "p25": 809.08,
+          "p75": 809.08,
+          "lines": 13,
+          "patients": 12,
+          "n_providers": 1,
+          "n_cells": 1
+        },
+        "2023": {
+          "paid_per_line_wavg": 837.72,
+          "median_cell": 869.4,
+          "p25": 820.33,
+          "p75": 894.56,
+          "lines": 58,
+          "patients": 54,
+          "n_providers": 2,
+          "n_cells": 4
+        }
+      }
+    },
+    {
+      "state": "North Carolina",
+      "code": "NC",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 515.02,
+        "median_cell": 567.84,
+        "p25": 517.44,
+        "p75": 610.85,
+        "lines": 692,
+        "patients": 614,
+        "n_providers": 10,
+        "n_cells": 41
+      },
+      "confidence": 83,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 611.52,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-04-01",
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/2026/medicaid_fee_schedule_2026_nc.pdf?rev=19eee8128b3940c992bc6a30f0d0cf5a&hash=533AB3D85210A4F25B5EE7570E96DE85",
+        "source_kind": "pdf",
+        "sha256": "9e95e0b6ab6df4fbf536816ff3ab3f4fab32d33032fcb67f137430c2bb659c96",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.19
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 499.03,
+          "median_cell": 524.88,
+          "p25": 456.09,
+          "p75": 555.58,
+          "lines": 334,
+          "patients": 313,
+          "n_providers": 4,
+          "n_cells": 19
+        },
+        "2019": {
+          "paid_per_line_wavg": 491.93,
+          "median_cell": 546.99,
+          "p25": 505.91,
+          "p75": 611.06,
+          "lines": 172,
+          "patients": 162,
+          "n_providers": 4,
+          "n_cells": 11
+        },
+        "2020": {
+          "paid_per_line_wavg": 535.98,
+          "median_cell": 642.1,
+          "p25": 446.18,
+          "p75": 642.1,
+          "lines": 77,
+          "patients": 70,
+          "n_providers": 2,
+          "n_cells": 5
+        },
+        "2021": {
+          "paid_per_line_wavg": 570.57,
+          "median_cell": 543.36,
+          "p25": 485.31,
+          "p75": 605.96,
+          "lines": 78,
+          "patients": 76,
+          "n_providers": 2,
+          "n_cells": 4
+        },
+        "2022": {
+          "paid_per_line_wavg": 571.19,
+          "median_cell": 573.94,
+          "p25": 561.62,
+          "p75": 585.81,
+          "lines": 61,
+          "patients": 58,
+          "n_providers": 4,
+          "n_cells": 4
+        },
+        "2023": {
+          "paid_per_line_wavg": 558.61,
+          "median_cell": 565.63,
+          "p25": 560.56,
+          "p75": 575.55,
+          "lines": 151,
+          "patients": 146,
+          "n_providers": 4,
+          "n_cells": 9
+        },
+        "2024": {
+          "paid_per_line_wavg": 502.85,
+          "median_cell": 570.57,
+          "p25": 502.54,
+          "p75": 610.98,
+          "lines": 541,
+          "patients": 468,
+          "n_providers": 10,
+          "n_cells": 32
+        }
+      }
+    },
+    {
+      "state": "North Dakota",
+      "code": "ND",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": null,
+      "confidence": null,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 1181.38,
+        "fee_alt_usd": 1107.2,
+        "fee_alt_label": "children's rate (ages 0-20)",
+        "effective_date": "2026-07-01",
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/2026/medicaid_fee_schedule_2026_nd.pdf?rev=6e7f31b980b349f0af910a7a9885a4c6&hash=84AE909776CA4483E21FA5609DE3DE3F",
+        "source_kind": "pdf",
+        "sha256": "906d8c1359e35ed752976695e13f72e9ef43990dddd0486abc7638ee9311dfce",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": null
+      },
+      "by_year": {}
+    },
+    {
+      "state": "Nebraska",
+      "code": "NE",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": null,
+      "confidence": null,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 896.82,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-07-01",
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/2026/medicaid_fee_schedule_2026_ne.pdf?rev=4f3b14b6630a49c5bc6a53ed5da584c6&hash=319610FC6523128698C3090B40CCA1F2",
+        "source_kind": "pdf",
+        "sha256": "d71d264b422d11f6ba54a996d246e0e927e3b5521cd2655c40cb9dbd19a7316b",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": null
+      },
+      "by_year": {
+        "2022": {
+          "paid_per_line_wavg": 379.78,
+          "median_cell": 376.55,
+          "p25": 344.81,
+          "p75": 405.63,
+          "lines": 49,
+          "patients": 46,
+          "n_providers": 1,
+          "n_cells": 3
+        }
+      }
+    },
+    {
+      "state": "New Jersey",
+      "code": "NJ",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 120.68,
+        "median_cell": 119.13,
+        "p25": 0,
+        "p75": 220.97,
+        "lines": 966,
+        "patients": 773,
+        "n_providers": 4,
+        "n_cells": 46
+      },
+      "confidence": 76,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 342.1,
+        "fee_alt_usd": 376.2,
+        "fee_alt_label": "specialist rate",
+        "effective_date": "2026-01-01",
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/2026/medicaid_fee_schedule_2026_nj.pdf?rev=25fc92ebae50482aab9b58825a83da43&hash=29A1FF9CEE9CC87C92CE21BFE5B431AD",
+        "source_kind": "pdf",
+        "sha256": "8a5bbf78f3a0be6c8c9aca2a06b14c0a69c70f1a4a80241506f2b77337869c61",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "fee_usd = non-specialist adult column; fee_alt_usd = specialist adult column; when no adult rate, fee_usd = null and fee_alt_usd = children's non-specialist rate (column fix 2026-09-14)",
+        "ratio_fee_to_paid": 2.83
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 57.35,
+          "median_cell": 15.62,
+          "p25": 0,
+          "p75": 54.69,
+          "lines": 124,
+          "patients": 91,
+          "n_providers": 3,
+          "n_cells": 6
+        },
+        "2019": {
+          "paid_per_line_wavg": 101.5,
+          "median_cell": 96.32,
+          "p25": 69.89,
+          "p75": 136.21,
+          "lines": 413,
+          "patients": 331,
+          "n_providers": 3,
+          "n_cells": 20
+        },
+        "2020": {
+          "paid_per_line_wavg": 81.8,
+          "median_cell": 57.49,
+          "p25": 27.09,
+          "p75": 175.98,
+          "lines": 267,
+          "patients": 207,
+          "n_providers": 2,
+          "n_cells": 14
+        },
+        "2021": {
+          "paid_per_line_wavg": 78.04,
+          "median_cell": 91.25,
+          "p25": 23.4,
+          "p75": 139.05,
+          "lines": 370,
+          "patients": 292,
+          "n_providers": 3,
+          "n_cells": 17
+        },
+        "2022": {
+          "paid_per_line_wavg": 110.82,
+          "median_cell": 86.9,
+          "p25": 14.63,
+          "p75": 185.03,
+          "lines": 687,
+          "patients": 524,
+          "n_providers": 3,
+          "n_cells": 27
+        },
+        "2023": {
+          "paid_per_line_wavg": 108.74,
+          "median_cell": 101.39,
+          "p25": 0,
+          "p75": 200.75,
+          "lines": 579,
+          "patients": 449,
+          "n_providers": 3,
+          "n_cells": 25
+        },
+        "2024": {
+          "paid_per_line_wavg": 138.54,
+          "median_cell": 140.71,
+          "p25": 0,
+          "p75": 229.83,
+          "lines": 387,
+          "patients": 324,
+          "n_providers": 4,
+          "n_cells": 21
+        }
+      }
+    },
+    {
+      "state": "New Mexico",
+      "code": "NM",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 765.19,
+        "median_cell": 753.66,
+        "p25": 744.59,
+        "p75": 781.26,
+        "lines": 37,
+        "patients": 37,
+        "n_providers": 3,
+        "n_cells": 3
+      },
+      "confidence": 69,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 793.27,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": null,
+        "source_url": "https://api.realfile.rtsclients.com/PublicFiles/6c91aefc960e463485b3474662fd7fd2/1c3d5bef-7aed-446d-b5c8-c8ef5d2562f2/Dental%20Codes",
+        "source_kind": "pdf",
+        "sha256": "0fc4238e253205d5cc1e93db70c5c063127b5fafe0110096823549277efbeb4d",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.04
+      },
+      "by_year": {
+        "2023": {
+          "paid_per_line_wavg": 735.51,
+          "median_cell": 735.51,
+          "p25": 735.51,
+          "p75": 735.51,
+          "lines": 13,
+          "patients": 13,
+          "n_providers": 1,
+          "n_cells": 1
+        },
+        "2024": {
+          "paid_per_line_wavg": 781.26,
+          "median_cell": 781.26,
+          "p25": 767.46,
+          "p75": 795.06,
+          "lines": 24,
+          "patients": 24,
+          "n_providers": 2,
+          "n_cells": 2
+        }
+      }
+    },
+    {
+      "state": "Nevada",
+      "code": "NV",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 368.06,
+        "median_cell": 411.63,
+        "p25": 293.77,
+        "p75": 528.75,
+        "lines": 87,
+        "patients": 57,
+        "n_providers": 3,
+        "n_cells": 4
+      },
+      "confidence": 68,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 645.75,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-07-01",
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/2026/medicaid_fee_schedule_2026_nv.pdf?rev=2d5fe8c3327b4af282989084411fe584&hash=C56423C345AF9069CF49907209C979E4",
+        "source_kind": "pdf",
+        "sha256": "63dcec9f54914dda9b3c5829ba72a6dc7b1bc54a0589d05f7842f84b384526bb",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.75
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 482.23,
+          "median_cell": 481.9,
+          "p25": 476.1,
+          "p75": 487.7,
+          "lines": 35,
+          "patients": 32,
+          "n_providers": 2,
+          "n_cells": 2
+        },
+        "2019": {
+          "paid_per_line_wavg": 253.81,
+          "median_cell": 391.91,
+          "p25": 280.37,
+          "p75": 503.46,
+          "lines": 63,
+          "patients": 26,
+          "n_providers": 2,
+          "n_cells": 2
+        },
+        "2020": {
+          "paid_per_line_wavg": 505.89,
+          "median_cell": 548.38,
+          "p25": 497.59,
+          "p75": 576.56,
+          "lines": 62,
+          "patients": 56,
+          "n_providers": 1,
+          "n_cells": 4
+        },
+        "2021": {
+          "paid_per_line_wavg": 539.28,
+          "median_cell": 548.94,
+          "p25": 512.33,
+          "p75": 565.71,
+          "lines": 100,
+          "patients": 91,
+          "n_providers": 1,
+          "n_cells": 6
+        },
+        "2022": {
+          "paid_per_line_wavg": 469.05,
+          "median_cell": 621.36,
+          "p25": 477.9,
+          "p75": 630,
+          "lines": 106,
+          "patients": 85,
+          "n_providers": 3,
+          "n_cells": 6
+        },
+        "2023": {
+          "paid_per_line_wavg": 415.36,
+          "median_cell": 527.14,
+          "p25": 411.63,
+          "p75": 530.36,
+          "lines": 55,
+          "patients": 42,
+          "n_providers": 3,
+          "n_cells": 3
+        },
+        "2024": {
+          "paid_per_line_wavg": 286.76,
+          "median_cell": 286.76,
+          "p25": 286.76,
+          "p75": 286.76,
+          "lines": 32,
+          "patients": 15,
+          "n_providers": 1,
+          "n_cells": 1
+        }
+      }
+    },
+    {
+      "state": "New York",
+      "code": "NY",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 148.12,
+        "median_cell": 511.17,
+        "p25": 24.12,
+        "p75": 564,
+        "lines": 2734,
+        "patients": 2334,
+        "n_providers": 9,
+        "n_cells": 61
+      },
+      "confidence": 76,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 565.6,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-01-01",
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/2026/medicaid_fee_schedule_2026_ny.pdf?rev=8eeb6b7cf78d4c73ab73e0d64f35dda1&hash=F82A7D4B20A5389306A0CF2763DEE523",
+        "source_kind": "pdf",
+        "sha256": "a519d99edad05a6a197a8ebb70e5ac5bf327271f06e262403f890458fd0ce9ad",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 3.82
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 47.86,
+          "median_cell": 0,
+          "p25": 0,
+          "p75": 28.93,
+          "lines": 168,
+          "patients": 115,
+          "n_providers": 3,
+          "n_cells": 8
+        },
+        "2019": {
+          "paid_per_line_wavg": 409.98,
+          "median_cell": 532.45,
+          "p25": 464.46,
+          "p75": 564,
+          "lines": 72,
+          "patients": 67,
+          "n_providers": 4,
+          "n_cells": 5
+        },
+        "2020": {
+          "paid_per_line_wavg": 163.04,
+          "median_cell": 187.14,
+          "p25": 0,
+          "p75": 560.84,
+          "lines": 396,
+          "patients": 343,
+          "n_providers": 6,
+          "n_cells": 16
+        },
+        "2021": {
+          "paid_per_line_wavg": 129.85,
+          "median_cell": 523.43,
+          "p25": 20.47,
+          "p75": 563.44,
+          "lines": 1464,
+          "patients": 1187,
+          "n_providers": 6,
+          "n_cells": 35
+        },
+        "2022": {
+          "paid_per_line_wavg": 138.82,
+          "median_cell": 531.07,
+          "p25": 30.38,
+          "p75": 564,
+          "lines": 1301,
+          "patients": 1108,
+          "n_providers": 6,
+          "n_cells": 30
+        },
+        "2023": {
+          "paid_per_line_wavg": 140.47,
+          "median_cell": 515.74,
+          "p25": 30.75,
+          "p75": 564,
+          "lines": 1484,
+          "patients": 1243,
+          "n_providers": 7,
+          "n_cells": 30
+        },
+        "2024": {
+          "paid_per_line_wavg": 157.2,
+          "median_cell": 502.83,
+          "p25": 11.75,
+          "p75": 564,
+          "lines": 1250,
+          "patients": 1091,
+          "n_providers": 7,
+          "n_cells": 31
+        }
+      }
+    },
+    {
+      "state": "Ohio",
+      "code": "OH",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 564.88,
+        "median_cell": 539.6,
+        "p25": 400,
+        "p75": 752.58,
+        "lines": 3143,
+        "patients": 2991,
+        "n_providers": 27,
+        "n_cells": 164
+      },
+      "confidence": 80,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 764.4,
+        "fee_alt_usd": 400,
+        "fee_alt_label": "second fee column (see notes)",
+        "effective_date": "2025-01-01",
+        "source_url": "https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/Providers/FeeScheduleRates/Dental/ODM_Dental_CDT_Procedures_1.1.25.pdf",
+        "source_kind": "pdf",
+        "sha256": "3f0492ea94f94a3333513236c55cae6d81daa4dbe6118ceebd493e77e5055c3d",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "first two fee columns captured (fee_usd = first column)",
+        "ratio_fee_to_paid": 1.35
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 333.9,
+          "median_cell": 328,
+          "p25": 279.23,
+          "p75": 373.87,
+          "lines": 1708,
+          "patients": 1551,
+          "n_providers": 27,
+          "n_cells": 92
+        },
+        "2019": {
+          "paid_per_line_wavg": 349.48,
+          "median_cell": 367.54,
+          "p25": 317.41,
+          "p75": 400,
+          "lines": 1181,
+          "patients": 1107,
+          "n_providers": 17,
+          "n_cells": 64
+        },
+        "2020": {
+          "paid_per_line_wavg": 345.17,
+          "median_cell": 380.64,
+          "p25": 322,
+          "p75": 400,
+          "lines": 1282,
+          "patients": 1147,
+          "n_providers": 17,
+          "n_cells": 64
+        },
+        "2021": {
+          "paid_per_line_wavg": 366.22,
+          "median_cell": 388.24,
+          "p25": 351.81,
+          "p75": 400,
+          "lines": 1471,
+          "patients": 1372,
+          "n_providers": 17,
+          "n_cells": 79
+        },
+        "2022": {
+          "paid_per_line_wavg": 376.74,
+          "median_cell": 400,
+          "p25": 365.91,
+          "p75": 400,
+          "lines": 1830,
+          "patients": 1759,
+          "n_providers": 17,
+          "n_cells": 92
+        },
+        "2023": {
+          "paid_per_line_wavg": 403.18,
+          "median_cell": 400,
+          "p25": 371.9,
+          "p75": 414.61,
+          "lines": 1390,
+          "patients": 1317,
+          "n_providers": 21,
+          "n_cells": 78
+        },
+        "2024": {
+          "paid_per_line_wavg": 693.1,
+          "median_cell": 749.16,
+          "p25": 695,
+          "p75": 764.4,
+          "lines": 1753,
+          "patients": 1674,
+          "n_providers": 20,
+          "n_cells": 86
+        }
+      }
+    },
+    {
+      "state": "Oklahoma",
+      "code": "OK",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 789.35,
+        "median_cell": 835.98,
+        "p25": 755.54,
+        "p75": 838.89,
+        "lines": 205,
+        "patients": 205,
+        "n_providers": 8,
+        "n_cells": 14
+      },
+      "confidence": 81,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 839.25,
+        "fee_alt_usd": 762.22,
+        "fee_alt_label": "children's rate (ages 0-20)",
+        "effective_date": "2026-01-01",
+        "source_url": "https://oklahoma.gov/content/dam/ok/en/okhca/docs/providers/claim-tools/fee-schedules/2026/Dental%20Fee%20Schedule%2001-01-2026%20UPDATED%20FINAL.pdf",
+        "source_kind": "pdf",
+        "sha256": "ff5e89da0b38f26548d1b76157418a13675331195ecf6fd948513c0b95f2e144",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.06
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 317.17,
+          "median_cell": 317.17,
+          "p25": 317.17,
+          "p75": 317.17,
+          "lines": 23,
+          "patients": 15,
+          "n_providers": 1,
+          "n_cells": 1
+        },
+        "2021": {
+          "paid_per_line_wavg": 726.64,
+          "median_cell": 751.19,
+          "p25": 705.86,
+          "p75": 762.21,
+          "lines": 409,
+          "patients": 409,
+          "n_providers": 8,
+          "n_cells": 20
+        },
+        "2022": {
+          "paid_per_line_wavg": 737.51,
+          "median_cell": 762.03,
+          "p25": 715.22,
+          "p75": 762.21,
+          "lines": 435,
+          "patients": 435,
+          "n_providers": 9,
+          "n_cells": 25
+        },
+        "2023": {
+          "paid_per_line_wavg": 784.58,
+          "median_cell": 833.46,
+          "p25": 743.43,
+          "p75": 838.92,
+          "lines": 187,
+          "patients": 187,
+          "n_providers": 7,
+          "n_cells": 13
+        },
+        "2024": {
+          "paid_per_line_wavg": 838.81,
+          "median_cell": 838.81,
+          "p25": 838.81,
+          "p75": 838.81,
+          "lines": 18,
+          "patients": 18,
+          "n_providers": 1,
+          "n_cells": 1
+        }
+      }
+    },
+    {
+      "state": "Oregon",
+      "code": "OR",
+      "quality_flag": "nominal_amounts_suspected",
+      "quality_evidence": "Managed-care encounters likely carry nominal paid amounts: D1110 median 15$ vs US 47$; D2392 median 23$ vs US 79$; D7140 median 14$ vs US 60$",
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 360.23,
+        "median_cell": 33.33,
+        "p25": 0,
+        "p75": 788.01,
+        "lines": 1621,
+        "patients": 1567,
+        "n_providers": 18,
+        "n_cells": 100
+      },
+      "confidence": 76,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 998.05,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-06-01",
+        "source_url": "https://www.oregon.gov/oha/HSD/OHP/DataReportsDocs/fee-schedule0626.pdf",
+        "source_kind": "pdf",
+        "sha256": "dfe10e8e2b625b5ca76b9aafe0d5fb80374737d6f47115c8294b7021a047ed4a",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 2.77
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 451.15,
+          "median_cell": 603.21,
+          "p25": 38.39,
+          "p75": 729.72,
+          "lines": 385,
+          "patients": 377,
+          "n_providers": 5,
+          "n_cells": 26
+        },
+        "2019": {
+          "paid_per_line_wavg": 247.06,
+          "median_cell": 0,
+          "p25": 0,
+          "p75": 696.47,
+          "lines": 524,
+          "patients": 502,
+          "n_providers": 9,
+          "n_cells": 33
+        },
+        "2020": {
+          "paid_per_line_wavg": 246.74,
+          "median_cell": 0,
+          "p25": 0,
+          "p75": 645.54,
+          "lines": 214,
+          "patients": 209,
+          "n_providers": 9,
+          "n_cells": 15
+        },
+        "2021": {
+          "paid_per_line_wavg": 220.77,
+          "median_cell": 0,
+          "p25": 0,
+          "p75": 542.32,
+          "lines": 571,
+          "patients": 551,
+          "n_providers": 11,
+          "n_cells": 39
+        },
+        "2022": {
+          "paid_per_line_wavg": 292.5,
+          "median_cell": 0,
+          "p25": 0,
+          "p75": 688.36,
+          "lines": 704,
+          "patients": 692,
+          "n_providers": 15,
+          "n_cells": 46
+        },
+        "2023": {
+          "paid_per_line_wavg": 291.35,
+          "median_cell": 15.62,
+          "p25": 0,
+          "p75": 753.57,
+          "lines": 771,
+          "patients": 756,
+          "n_providers": 13,
+          "n_cells": 50
+        },
+        "2024": {
+          "paid_per_line_wavg": 422.72,
+          "median_cell": 67.85,
+          "p25": 0,
+          "p75": 852.69,
+          "lines": 850,
+          "patients": 811,
+          "n_providers": 14,
+          "n_cells": 50
+        }
+      }
+    },
+    {
+      "state": "Pennsylvania",
+      "code": "PA",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 478.06,
+        "median_cell": 482.59,
+        "p25": 409.75,
+        "p75": 525,
+        "lines": 676,
+        "patients": 656,
+        "n_providers": 16,
+        "n_cells": 46
+      },
+      "confidence": 83,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 525,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-08-01",
+        "source_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/providers/documents/dental-care/dental-fee-schedule.pdf",
+        "source_kind": "pdf",
+        "sha256": "e6a09aaf8b6ebdccf4bccece5337a247fa47747403694385997caa5f4f120e2d",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.1
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 448.53,
+          "median_cell": 502.17,
+          "p25": 361.79,
+          "p75": 522.95,
+          "lines": 1021,
+          "patients": 926,
+          "n_providers": 8,
+          "n_cells": 39
+        },
+        "2019": {
+          "paid_per_line_wavg": 396.1,
+          "median_cell": 419.41,
+          "p25": 326.04,
+          "p75": 515.09,
+          "lines": 498,
+          "patients": 456,
+          "n_providers": 5,
+          "n_cells": 26
+        },
+        "2020": {
+          "paid_per_line_wavg": 346.58,
+          "median_cell": 376.35,
+          "p25": 206.4,
+          "p75": 472.82,
+          "lines": 458,
+          "patients": 389,
+          "n_providers": 7,
+          "n_cells": 21
+        },
+        "2021": {
+          "paid_per_line_wavg": 432.93,
+          "median_cell": 475.18,
+          "p25": 349.9,
+          "p75": 525,
+          "lines": 702,
+          "patients": 656,
+          "n_providers": 16,
+          "n_cells": 40
+        },
+        "2022": {
+          "paid_per_line_wavg": 419.39,
+          "median_cell": 407.94,
+          "p25": 405.76,
+          "p75": 427.1,
+          "lines": 95,
+          "patients": 88,
+          "n_providers": 2,
+          "n_cells": 6
+        },
+        "2023": {
+          "paid_per_line_wavg": 354.88,
+          "median_cell": 405.74,
+          "p25": 375.82,
+          "p75": 409.16,
+          "lines": 152,
+          "patients": 143,
+          "n_providers": 3,
+          "n_cells": 10
+        },
+        "2024": {
+          "paid_per_line_wavg": 513.78,
+          "median_cell": 516.25,
+          "p25": 467.76,
+          "p75": 553.79,
+          "lines": 524,
+          "patients": 513,
+          "n_providers": 15,
+          "n_cells": 36
+        }
+      }
+    },
+    {
+      "state": "Rhode Island",
+      "code": "RI",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 692.69,
+        "median_cell": 696.82,
+        "p25": 678.76,
+        "p75": 705.67,
+        "lines": 587,
+        "patients": 562,
+        "n_providers": 1,
+        "n_cells": 23
+      },
+      "confidence": 84,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 730,
+        "fee_alt_usd": 315,
+        "fee_alt_label": "prior-period rate (see notes)",
+        "effective_date": null,
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/medicaid-fee-schedule/medicaid_fee_schedule_2025_ri.pdf?rev=4236efcda8c44339806f7b800561850d&hash=21B34D8D6C752B3D84AD3631F97FA42F",
+        "source_kind": "pdf",
+        "sha256": "eccc0e0cff4ac99cbb1c16484f8cb31ed5c4ff6e9838a8dd31d509cb5ee4148f",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.05
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 312,
+          "median_cell": 315,
+          "p25": 315,
+          "p75": 315,
+          "lines": 210,
+          "patients": 209,
+          "n_providers": 2,
+          "n_cells": 11
+        },
+        "2019": {
+          "paid_per_line_wavg": 300.77,
+          "median_cell": 306.71,
+          "p25": 292.45,
+          "p75": 315,
+          "lines": 155,
+          "patients": 153,
+          "n_providers": 2,
+          "n_cells": 10
+        },
+        "2020": {
+          "paid_per_line_wavg": 299.35,
+          "median_cell": 315,
+          "p25": 290.77,
+          "p75": 315,
+          "lines": 178,
+          "patients": 175,
+          "n_providers": 1,
+          "n_cells": 9
+        },
+        "2021": {
+          "paid_per_line_wavg": 295.39,
+          "median_cell": 299.09,
+          "p25": 294.54,
+          "p75": 304.6,
+          "lines": 383,
+          "patients": 365,
+          "n_providers": 1,
+          "n_cells": 12
+        },
+        "2022": {
+          "paid_per_line_wavg": 456.05,
+          "median_cell": 315,
+          "p25": 295.57,
+          "p75": 678.57,
+          "lines": 323,
+          "patients": 305,
+          "n_providers": 1,
+          "n_cells": 11
+        },
+        "2023": {
+          "paid_per_line_wavg": 691.15,
+          "median_cell": 700.75,
+          "p25": 674.3,
+          "p75": 705.23,
+          "lines": 357,
+          "patients": 341,
+          "n_providers": 1,
+          "n_cells": 12
+        },
+        "2024": {
+          "paid_per_line_wavg": 695.09,
+          "median_cell": 695.24,
+          "p25": 680.49,
+          "p75": 705.67,
+          "lines": 230,
+          "patients": 221,
+          "n_providers": 1,
+          "n_cells": 11
+        }
+      }
+    },
+    {
+      "state": "South Carolina",
+      "code": "SC",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 669.49,
+        "median_cell": 685.04,
+        "p25": 650.07,
+        "p75": 705.83,
+        "lines": 439,
+        "patients": 431,
+        "n_providers": 3,
+        "n_cells": 19
+      },
+      "confidence": 83,
+      "official_fee": null,
+      "by_year": {
+        "2023": {
+          "paid_per_line_wavg": 669.88,
+          "median_cell": 695.36,
+          "p25": 666.31,
+          "p75": 705.83,
+          "lines": 319,
+          "patients": 313,
+          "n_providers": 2,
+          "n_cells": 12
+        },
+        "2024": {
+          "paid_per_line_wavg": 668.47,
+          "median_cell": 651.54,
+          "p25": 631.37,
+          "p75": 685.07,
+          "lines": 120,
+          "patients": 118,
+          "n_providers": 2,
+          "n_cells": 7
+        }
+      }
+    },
+    {
+      "state": "South Dakota",
+      "code": "SD",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": null,
+      "confidence": null,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 1269.8,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-07-01",
+        "source_url": "https://dss.sd.gov/docs/medicaid/providers/feeschedules/Dental/Adult_Current.pdf",
+        "source_kind": "pdf",
+        "sha256": "42b470d6432a9c7abc9c03d19ec3a070883dd709af36c3f90c867f7742b0875d",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": null
+      },
+      "by_year": {}
+    },
+    {
+      "state": "Tennessee",
+      "code": "TN",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 459.03,
+        "median_cell": 597.24,
+        "p25": 352.92,
+        "p75": 705.83,
+        "lines": 868,
+        "patients": 591,
+        "n_providers": 10,
+        "n_cells": 37
+      },
+      "confidence": 78,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 769.35,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": null,
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/medicaid-fee-schedule/medicaid_fee_schedule_2025_tn_child.pdf?rev=0900f74088d74662a289c279a8019dba&hash=00EFF9DEB0DB98F770E98B0705E8A194",
+        "source_kind": "pdf",
+        "sha256": "7346d33d1b8bcc5abbbbfc602be6cce48f98e0fd8420d1a6847832e7f23f1e11",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.68
+      },
+      "by_year": {
+        "2021": {
+          "paid_per_line_wavg": 584.87,
+          "median_cell": 584.87,
+          "p25": 584.87,
+          "p75": 584.87,
+          "lines": 15,
+          "patients": 15,
+          "n_providers": 1,
+          "n_cells": 1
+        },
+        "2022": {
+          "paid_per_line_wavg": 742.27,
+          "median_cell": 718.36,
+          "p25": 651.89,
+          "p75": 807.23,
+          "lines": 89,
+          "patients": 89,
+          "n_providers": 2,
+          "n_cells": 6
+        },
+        "2023": {
+          "paid_per_line_wavg": 453.59,
+          "median_cell": 622.13,
+          "p25": 352.92,
+          "p75": 694.07,
+          "lines": 400,
+          "patients": 275,
+          "n_providers": 7,
+          "n_cells": 18
+        },
+        "2024": {
+          "paid_per_line_wavg": 463.68,
+          "median_cell": 564.66,
+          "p25": 365.38,
+          "p75": 701.72,
+          "lines": 468,
+          "patients": 316,
+          "n_providers": 6,
+          "n_cells": 19
+        }
+      }
+    },
+    {
+      "state": "Texas",
+      "code": "TX",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 355.68,
+        "median_cell": 311.01,
+        "p25": 252.67,
+        "p75": 444.09,
+        "lines": 520,
+        "patients": 515,
+        "n_providers": 7,
+        "n_cells": 29
+      },
+      "confidence": 79,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 358.31,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-09-01",
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/2026/medicaid_fee_schedule_2026_tx.pdf?rev=4526ec5dcbce4527809ee7ef16f47ce2&hash=D340743242279FC70FA768CCD35BEE47",
+        "source_kind": "pdf",
+        "sha256": "5ed9f5c1763173d6688c6fb21696e1566b075069172b7d1d35d09f83553a22dc",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "Texas Health Steps children-only schedule (ages 0-20), not adult Medicaid coverage. The 47 September 2026 updated rates are withheld pending redistribution-license review; other rates retain their source dates.",
+        "ratio_fee_to_paid": 1.01
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 125.68,
+          "median_cell": 137.78,
+          "p25": 12.92,
+          "p75": 242.88,
+          "lines": 118,
+          "patients": 101,
+          "n_providers": 2,
+          "n_cells": 7
+        },
+        "2019": {
+          "paid_per_line_wavg": 370.73,
+          "median_cell": 376.35,
+          "p25": 376.35,
+          "p75": 376.35,
+          "lines": 67,
+          "patients": 67,
+          "n_providers": 2,
+          "n_cells": 5
+        },
+        "2020": {
+          "paid_per_line_wavg": 186.7,
+          "median_cell": 199.42,
+          "p25": 124.89,
+          "p75": 202.95,
+          "lines": 166,
+          "patients": 166,
+          "n_providers": 2,
+          "n_cells": 8
+        },
+        "2021": {
+          "paid_per_line_wavg": 333.88,
+          "median_cell": 290.19,
+          "p25": 247.72,
+          "p75": 372.5,
+          "lines": 276,
+          "patients": 275,
+          "n_providers": 2,
+          "n_cells": 15
+        },
+        "2022": {
+          "paid_per_line_wavg": 318.33,
+          "median_cell": 283.27,
+          "p25": 223.06,
+          "p75": 383.44,
+          "lines": 277,
+          "patients": 274,
+          "n_providers": 3,
+          "n_cells": 15
+        },
+        "2023": {
+          "paid_per_line_wavg": 404.65,
+          "median_cell": 394.14,
+          "p25": 296.58,
+          "p75": 464.18,
+          "lines": 357,
+          "patients": 352,
+          "n_providers": 6,
+          "n_cells": 19
+        },
+        "2024": {
+          "paid_per_line_wavg": 248.44,
+          "median_cell": 258.16,
+          "p25": 164.24,
+          "p75": 287.21,
+          "lines": 163,
+          "patients": 163,
+          "n_providers": 2,
+          "n_cells": 10
+        }
+      }
+    },
+    {
+      "state": "Utah",
+      "code": "UT",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 690.6,
+        "median_cell": 809.73,
+        "p25": 788.96,
+        "p75": 827.27,
+        "lines": 113,
+        "patients": 107,
+        "n_providers": 2,
+        "n_cells": 7
+      },
+      "confidence": 79,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 731.48,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": null,
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/2026/medicaid_fee_schedule_2026_ut.pdf?rev=8db18fe8a0474dae803443fbe3416def&hash=E3E0E267CCE687F08EFFF93835752767",
+        "source_kind": "pdf",
+        "sha256": "5eaca52a06879e9a7d3109b6d72cdb661c5e503ef2dc6c747ef3cf31c6bcb721",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.06
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 50.19,
+          "median_cell": 54.41,
+          "p25": 41.98,
+          "p75": 66.08,
+          "lines": 159,
+          "patients": 129,
+          "n_providers": 1,
+          "n_cells": 7
+        },
+        "2022": {
+          "paid_per_line_wavg": 493.75,
+          "median_cell": 493.75,
+          "p25": 493.75,
+          "p75": 493.75,
+          "lines": 16,
+          "patients": 16,
+          "n_providers": 1,
+          "n_cells": 1
+        },
+        "2023": {
+          "paid_per_line_wavg": 690.6,
+          "median_cell": 809.73,
+          "p25": 788.96,
+          "p75": 827.27,
+          "lines": 113,
+          "patients": 107,
+          "n_providers": 2,
+          "n_cells": 7
+        }
+      }
+    },
+    {
+      "state": "Virginia",
+      "code": "VA",
+      "quality_flag": "nominal_amounts_suspected",
+      "quality_evidence": "Managed-care encounters likely carry nominal paid amounts: D0120 median 0$ vs US 26$; D1110 median 0$ vs US 47$; D2392 median 0$ vs US 79$; D2740 median 0$ vs US 482$; D7140 median 0$ vs US 60$",
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 287.91,
+        "median_cell": 0,
+        "p25": 0,
+        "p75": 643.36,
+        "lines": 2912,
+        "patients": 2871,
+        "n_providers": 23,
+        "n_cells": 145
+      },
+      "confidence": 76,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 903.63,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2024-07-01",
+        "source_url": "https://www.dmas.virginia.gov/media/wa4jhogz/va-cardinal-care-smiles-fee-schedule-070124_final.pdf",
+        "source_kind": "pdf",
+        "sha256": "e9dc411ee3fcf7d7a24535fb7279b42d39f90a94d780cfed28da53756017edb5",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 3.14
+      },
+      "by_year": {
+        "2021": {
+          "paid_per_line_wavg": 629.41,
+          "median_cell": 653.76,
+          "p25": 597.72,
+          "p75": 674.85,
+          "lines": 350,
+          "patients": 325,
+          "n_providers": 8,
+          "n_cells": 19
+        },
+        "2022": {
+          "paid_per_line_wavg": 727.33,
+          "median_cell": 683.93,
+          "p25": 643.41,
+          "p75": 822.71,
+          "lines": 1154,
+          "patients": 1148,
+          "n_providers": 11,
+          "n_cells": 54
+        },
+        "2023": {
+          "paid_per_line_wavg": 461.56,
+          "median_cell": 444.09,
+          "p25": 0,
+          "p75": 827.91,
+          "lines": 1695,
+          "patients": 1656,
+          "n_providers": 18,
+          "n_cells": 79
+        },
+        "2024": {
+          "paid_per_line_wavg": 46.07,
+          "median_cell": 0,
+          "p25": 0,
+          "p75": 0,
+          "lines": 1217,
+          "patients": 1215,
+          "n_providers": 14,
+          "n_cells": 66
+        }
+      }
+    },
+    {
+      "state": "Vermont",
+      "code": "VT",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": null,
+      "confidence": null,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 1251.75,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": null,
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/medicaid-fee-schedule/medicaid_fee_schedule_2025_vt.pdf?rev=a18d1d053c9c41d48c781c0fff7af085&hash=C184A1461A641F9383A222C42A7799C0",
+        "source_kind": "pdf",
+        "sha256": "7457476d493d29ed9252f8b8048ac3876245f5397681efbc32f7350461029429",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": null
+      },
+      "by_year": {}
+    },
+    {
+      "state": "Washington",
+      "code": "WA",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 526.86,
+        "median_cell": 715.41,
+        "p25": 632.76,
+        "p75": 780.45,
+        "lines": 8363,
+        "patients": 5985,
+        "n_providers": 35,
+        "n_cells": 288
+      },
+      "confidence": 83,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 585.34,
+        "fee_alt_usd": 470.07,
+        "fee_alt_label": "children's rate (ages 0-20)",
+        "effective_date": "2026-07-01",
+        "source_url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/advocacy/medicaid/2026/medicaid_fee_schedule_2026_wa.pdf?rev=5aaf068756684174a05a5379d4e087db&hash=FD34F2D9BA9ACE1B658E51C490A74BD7",
+        "source_kind": "pdf",
+        "sha256": "579cd898374e4894a51ff4dd7bd7edb37dda7ca636bd445470dfd8dedee83886",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.11
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 328.73,
+          "median_cell": 351.21,
+          "p25": 316.48,
+          "p75": 374.92,
+          "lines": 3682,
+          "patients": 3367,
+          "n_providers": 38,
+          "n_cells": 183
+        },
+        "2019": {
+          "paid_per_line_wavg": 340.51,
+          "median_cell": 353.07,
+          "p25": 325.19,
+          "p75": 370.72,
+          "lines": 4277,
+          "patients": 3982,
+          "n_providers": 40,
+          "n_cells": 225
+        },
+        "2020": {
+          "paid_per_line_wavg": 336.91,
+          "median_cell": 356.3,
+          "p25": 319.21,
+          "p75": 368.55,
+          "lines": 2458,
+          "patients": 2281,
+          "n_providers": 27,
+          "n_cells": 131
+        },
+        "2021": {
+          "paid_per_line_wavg": 499.49,
+          "median_cell": 440.63,
+          "p25": 359.59,
+          "p75": 687.26,
+          "lines": 2565,
+          "patients": 2309,
+          "n_providers": 28,
+          "n_cells": 132
+        },
+        "2022": {
+          "paid_per_line_wavg": 692.72,
+          "median_cell": 715.41,
+          "p25": 661.88,
+          "p75": 780.45,
+          "lines": 2640,
+          "patients": 2476,
+          "n_providers": 30,
+          "n_cells": 135
+        },
+        "2023": {
+          "paid_per_line_wavg": 650.43,
+          "median_cell": 698.3,
+          "p25": 623.01,
+          "p75": 751.54,
+          "lines": 3329,
+          "patients": 2957,
+          "n_providers": 28,
+          "n_cells": 152
+        },
+        "2024": {
+          "paid_per_line_wavg": 445.14,
+          "median_cell": 728.42,
+          "p25": 650.38,
+          "p75": 780.45,
+          "lines": 5034,
+          "patients": 3028,
+          "n_providers": 24,
+          "n_cells": 136
+        }
+      }
+    },
+    {
+      "state": "Wisconsin",
+      "code": "WI",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 557.69,
+        "median_cell": 574.44,
+        "p25": 416.4,
+        "p75": 721.47,
+        "lines": 70,
+        "patients": 64,
+        "n_providers": 3,
+        "n_cells": 4
+      },
+      "confidence": 68,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 613.69,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-01-01",
+        "source_url": "https://www.forwardhealth.wi.gov/WIPortal/Subsystem/Publications/MaxFeeDownload.aspx",
+        "source_kind": "csv",
+        "sha256": "11b6db1fe22c436f1923fc46a8642bc7e8651e49f47ea119bff8c4c7af6ecbf9",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "fee_usd = general dentist rate (ForwardHealth PT 27, adult 21+, no BAF/modifier); fee_alt_usd = child rate when different (age band in label); source = ForwardHealth Max Fee extract 2026-09-05; effective_date = latest active rate begin date (per-code date in fee_effective; most rates unchanged since 2022-01-01)",
+        "ratio_fee_to_paid": 1.1
+      },
+      "by_year": {
+        "2018": {
+          "paid_per_line_wavg": 408.21,
+          "median_cell": 403.61,
+          "p25": 400.45,
+          "p75": 428.26,
+          "lines": 78,
+          "patients": 78,
+          "n_providers": 2,
+          "n_cells": 6
+        },
+        "2020": {
+          "paid_per_line_wavg": 105.29,
+          "median_cell": 105.29,
+          "p25": 105.29,
+          "p75": 105.29,
+          "lines": 29,
+          "patients": 12,
+          "n_providers": 1,
+          "n_cells": 1
+        },
+        "2021": {
+          "paid_per_line_wavg": 273.07,
+          "median_cell": 231.95,
+          "p25": 173.01,
+          "p75": 342.56,
+          "lines": 186,
+          "patients": 151,
+          "n_providers": 2,
+          "n_cells": 8
+        },
+        "2022": {
+          "paid_per_line_wavg": 511.4,
+          "median_cell": 519.28,
+          "p25": 490.02,
+          "p75": 561.05,
+          "lines": 181,
+          "patients": 170,
+          "n_providers": 3,
+          "n_cells": 9
+        },
+        "2023": {
+          "paid_per_line_wavg": 391.08,
+          "median_cell": 391.08,
+          "p25": 365.76,
+          "p75": 416.4,
+          "lines": 36,
+          "patients": 30,
+          "n_providers": 2,
+          "n_cells": 2
+        },
+        "2024": {
+          "paid_per_line_wavg": 734.09,
+          "median_cell": 735.78,
+          "p25": 721.47,
+          "p75": 750.09,
+          "lines": 34,
+          "patients": 34,
+          "n_providers": 1,
+          "n_cells": 2
+        }
+      }
+    },
+    {
+      "state": "West Virginia",
+      "code": "WV",
+      "quality_flag": "ok",
+      "quality_evidence": null,
+      "latest": {
+        "period": "2023-2024",
+        "paid_per_line_wavg": 346.86,
+        "median_cell": 366.58,
+        "p25": 315.54,
+        "p75": 420.26,
+        "lines": 616,
+        "patients": 573,
+        "n_providers": 7,
+        "n_cells": 35
+      },
+      "confidence": 82,
+      "official_fee": {
+        "price_type": "official_fee",
+        "fee_usd": 634.69,
+        "fee_alt_usd": null,
+        "fee_alt_label": null,
+        "effective_date": "2026-04-01",
+        "source_url": "https://bms.wv.gov/media/41077/download?inline",
+        "source_kind": "pdf",
+        "sha256": "6269fbbfe42fe7ba51e554d0c29fc0379201617a72aeb6a22b632d0266bdb629",
+        "ada_index_as_of": "2025-09-01",
+        "column_note": "single fee column",
+        "ratio_fee_to_paid": 1.83
+      },
+      "by_year": {
+        "2021": {
+          "paid_per_line_wavg": 316.23,
+          "median_cell": 316.23,
+          "p25": 316.23,
+          "p75": 316.23,
+          "lines": 13,
+          "patients": 12,
+          "n_providers": 1,
+          "n_cells": 1
+        },
+        "2022": {
+          "paid_per_line_wavg": 424.76,
+          "median_cell": 434.76,
+          "p25": 405.2,
+          "p75": 444.6,
+          "lines": 304,
+          "patients": 282,
+          "n_providers": 3,
+          "n_cells": 15
+        },
+        "2023": {
+          "paid_per_line_wavg": 370.98,
+          "median_cell": 366.58,
+          "p25": 336.86,
+          "p75": 425.8,
+          "lines": 330,
+          "patients": 309,
+          "n_providers": 5,
+          "n_cells": 19
+        },
+        "2024": {
+          "paid_per_line_wavg": 319.03,
+          "median_cell": 363.65,
+          "p25": 252.58,
+          "p75": 410.59,
+          "lines": 286,
+          "patients": 264,
+          "n_providers": 5,
+          "n_cells": 16
+        }
+      }
+    }
+  ],
+  "caveats": [
+    "The September 2026 Texas updated official fees are withheld (official_fee=null) pending redistribution-license review. Null is not a statement of noncoverage. Managed-care payer rates are excluded from public API outputs.",
+    "Paid amount per claim line, not an allowed amount, a fee-schedule rate or a cash price.",
+    "Managed-care encounters may carry nominal paid amounts in some states (see quality_flag).",
+    "HHS suppresses cells below 12 claim lines or 12 patients: provider participation is a floor, small states are incomplete.",
+    "Provider state = current NPPES practice address (Aug 2026), not the address at time of service.",
+    "2024 data are preliminary. CHIP included. No dual-eligible / third-party-liability flags.",
+    "States may use non-NPI provider identifiers (notably Michigan): those dollars cannot be geolocated.",
+    "official_fee (where present) is the state's published Medicaid dental fee-for-service rate for this code (source_url, sha256, effective_date attached); it is not what was paid per claim line and the two differ by design (managed care, bundling, rate years)."
+  ]
+}
