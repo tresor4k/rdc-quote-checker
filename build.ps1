@@ -17,7 +17,7 @@ python -m PyInstaller --noconfirm --clean `
     --windowed `
     --name RDC-Quote-Checker `
     --add-data "data;data" `
-    rdc_quote_checker/__main__.py
+    run.py
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed (pip install pyinstaller)" }
 
 Write-Host "3/3 portable zip"
